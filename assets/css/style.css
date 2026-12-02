@@ -141,6 +141,8 @@ body.nav-open { overflow: hidden; }
 .card-meta { font-size: .85rem; color: var(--muted); min-height: 1.3em; margin-bottom: 10px; }
 .card-meta span + span::before { content: "\00b7"; margin: 0 8px; }
 .card-link { margin-top: auto; font-weight: 600; text-decoration: none; }
+.card-sublinks { position: relative; z-index: 1; margin: 8px 0 0; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.card-sublinks a { font-weight: 600; }
 .card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); } /* whole card clickable */
 
 /* ---------- Skills ---------- */

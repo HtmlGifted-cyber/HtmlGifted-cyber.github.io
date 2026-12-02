@@ -72,7 +72,7 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---- Live GitHub stats on project cards (no key needed; cached for an hour) ----
-  var USER = "HtmlGifted-cyber", KEY = "gh-repos-v1";
+  var USER = "HtmlGifted-cyber", ORGS = ["valerie-assistant"], KEY = "gh-repos-v2";
   function fmtDate(iso) {
     return new Date(iso).toLocaleDateString(undefined, { month: "short", year: "numeric" });
   }
@@ -95,8 +95,12 @@
     var cached = JSON.parse(localStorage.getItem(KEY) || "null");
     if (cached && Date.now() - cached.t < 3600e3) { paint(cached.d); return; }
   } catch (e) { /* storage blocked: just fetch */ }
-  fetch("https://api.github.com/users/" + USER + "/repos?per_page=100")
-    .then(function (r) { return r.ok ? r.json() : []; })
+  var urls = ["https://api.github.com/users/" + USER + "/repos?per_page=100"].concat(
+    ORGS.map(function (o) { return "https://api.github.com/orgs/" + o + "/repos?per_page=100"; }));
+  Promise.all(urls.map(function (u) {
+    return fetch(u).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  }))
+    .then(function (lists) { return [].concat.apply([], lists.map(function (l) { return Array.isArray(l) ? l : []; })); })
     .then(function (repos) {
       if (!Array.isArray(repos) || !repos.length) return;
       paint(repos);
