@@ -135,6 +135,7 @@ body.nav-open { overflow: hidden; }
 .card p { color: var(--muted); font-size: .98rem; }
 .card-featured { border-color: var(--gold); background: linear-gradient(180deg, #fffaf0, var(--card)); }
 @media (min-width: 1000px) { .card-featured { grid-column: span 2; } }
+@media screen and (min-width: 1000px) { #project-virtual-phone.card-featured { grid-column: span 1; } }
 .card-tag { align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-dark); background: #fbecc9; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
 .tech { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tech li { font-size: .8rem; font-weight: 600; color: var(--green-700); background: var(--green-100); padding: 3px 10px; border-radius: 999px; }
