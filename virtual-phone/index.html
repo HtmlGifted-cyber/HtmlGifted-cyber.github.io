@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Phone 1.0 · Demo</title><link rel="stylesheet" href="phone.css"><script defer src="phone.js"></script><body><main id="phone-demo-root" data-owner-deck="yes" data-entry="open"><h1>Virtual Phone 1.0</h1><p>Standalone demo. All inbox, calendar, and camera content is fictional. No Tech Lab account is connected.</p><button id="open-owner-phone" type="button">Open phone</button><dialog id="owner-phone" class="office-dialog" aria-labelledby="owner-phone-title">
+ <div class="phone-topline"><time id="owner-phone-clock" aria-label="Local time"></time><button class="phone-quick-grip" id="owner-phone-quick-grip" type="button" aria-label="Quick settings" aria-controls="owner-phone-quick-panel" aria-expanded="false" title="Quick settings · tap or pull down"><span aria-hidden="true"></span></button><span class="phone-status-icons"><span id="owner-phone-top-notice" class="phone-top-notice" aria-label="Unread notifications" title="Unread Office Inbox messages" hidden>●</span><span id="owner-phone-top-signal" class="phone-top-signal" role="img" aria-label="Browser connection" title="Browser connection"><i></i><i></i><i></i><i></i></span><span class="phone-top-battery" role="img" aria-label="Virtual battery, full (simulated)" title="Virtual battery (simulated)"></span></span></div>
+ <section id="owner-phone-quick-panel" class="phone-quick-panel" aria-label="Phone quick settings" hidden>
+  <div class="phone-quick-heading"><div><h3>Quick settings</h3></div><button id="owner-phone-quick-dismiss" type="button" aria-label="Close quick settings">↑</button></div>
+  <label class="phone-quick-brightness" for="owner-phone-brightness">Screen brightness <output id="owner-phone-brightness-value" for="owner-phone-brightness">100%</output></label>
+  <input id="owner-phone-brightness" type="range" min="45" max="100" step="1" value="100">
+  <div class="phone-quick-tiles"><button id="owner-phone-quick-chime" type="button" aria-pressed="true">Phone chime: On</button><button id="owner-phone-quick-wallpaper" type="button">Wallpaper</button><button id="owner-phone-quick-apps" type="button">Manage apps</button><button id="owner-phone-quick-settings" type="button">Settings</button><button id="owner-phone-quick-inbox" type="button">Office Inbox</button></div>
+  <div class="phone-quick-notice"><strong>Notifications</strong><p id="owner-phone-quick-unread" role="status">No new Office Inbox messages.</p></div>
+  <p id="owner-phone-quick-status" role="status"></p>
+ </section>
+ <header class="phone-heading"><h2 id="owner-phone-title">Tech Lab Phone</h2><div class="phone-heading-tools"><button type="button" class="phone-lock-shortcut" id="owner-phone-lock-shortcut" aria-label="Lock phone" title="Lock phone" hidden><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 9V6a3.5 3.5 0 1 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="owner-phone-edit-home" aria-pressed="false">Edit Home</button><button type="button" id="owner-phone-close" aria-label="Put away phone" title="Put away phone">×</button></div></header>
+ <section id="owner-phone-lock-panel" class="phone-custom-app" aria-label="Phone lock screen" hidden>
+  <h3>Phone locked</h3><p>Enter the virtual phone PIN to continue.</p>
+  <form id="owner-phone-unlock-form"><label for="owner-phone-unlock-pin">Phone PIN</label><input id="owner-phone-unlock-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="10" required><button type="submit">Unlock</button></form>
+  <p id="owner-phone-lock-status" role="status"></p>
+ </section>
+ <div id="owner-phone-home">
+  <button type="button" id="owner-phone-resume" hidden>Resume app</button>
+  <p id="owner-phone-home-hint" hidden>Drag to organize, or tap a shortcut for move options.</p>
+  <div class="phone-home-canvas">
+  <section id="owner-phone-home-widgets-top" class="phone-widget-zone" data-widget-placement="above" aria-label="Widgets above apps" hidden></section>
+  <nav class="phone-apps" aria-label="Home shortcuts" id="owner-phone-pinned"></nav>
+  <section id="owner-phone-home-widgets" class="phone-widget-zone" data-widget-placement="below" aria-label="Widgets below apps" hidden></section>
+  </div>
+  <div id="owner-phone-folder-create" hidden><label for="owner-phone-folder-new-name">Folder name</label><input id="owner-phone-folder-new-name" maxlength="30" placeholder="e.g. Tech Lab"><button type="button" id="owner-phone-folder-new">Add folder</button></div>
+  <div id="owner-phone-widget-picker" hidden><label for="owner-phone-widget-choice">Widget</label><select id="owner-phone-widget-choice"></select><button type="button" id="owner-phone-widget-add">Add widget</button></div>
+  <nav id="owner-phone-home-pages" aria-label="Home pages"><button type="button" id="owner-phone-home-prev" aria-label="Previous Home page">‹</button><output id="owner-phone-home-page" aria-live="polite"></output><button type="button" id="owner-phone-home-next" aria-label="Next Home page">›</button><button type="button" id="owner-phone-home-new" aria-label="Add Home page" hidden>＋</button><button type="button" id="owner-phone-home-remove" aria-label="Remove empty Home page" hidden>×</button></nav>
+  <div id="owner-phone-home-edit-tools" class="phone-home-edit-tools" hidden><button type="button" data-home-action="earlier">Move earlier</button><button type="button" data-home-action="later">Move later</button><button type="button" data-home-action="previous-page">To previous page</button><button type="button" data-home-action="next-page">To next page</button><button type="button" data-home-action="folder" hidden>Add to folder</button><button type="button" data-home-action="remove">Unpin</button></div>
+  <p id="owner-phone-layout-status" role="status"></p>
+  <section id="owner-phone-drawer" aria-label="App drawer" hidden>
+  <div class="phone-drawer-heading"><h3>All apps</h3><div><button type="button" id="owner-phone-edit-drawer" aria-pressed="false">Edit apps</button> <button type="button" id="owner-phone-hide-apps" aria-label="Close app drawer">↓</button></div></div>
+  <label for="owner-phone-search-apps">Search apps</label><input type="search" id="owner-phone-search-apps" placeholder="Search apps" autocomplete="off">
+  <p id="owner-phone-no-apps" role="status" hidden>No matching apps.</p>
+  <div class="phone-apps phone-paged-grid" aria-label="Apps on this page">
+  <nav class="phone-apps phone-app-source" aria-label="Built-in phone apps">
+   <button type="button" id="owner-phone-camera"><span class="phone-icon phone-camera"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h16l6 4-6 5H5zM8 17v5h8m-6 0v4m-6 0h12"/><circle cx="20" cy="12.5" r="1"/></svg></span><span>Lobby Camera</span></button>
+   <button type="button" id="owner-phone-inbox"><span class="phone-icon phone-inbox"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V14a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v9zM10 8a6 6 0 0 1 6 6v9m4 0v5m-12-9h4m9-5V5h6v4h-6"/></svg><strong data-owner-unread hidden></strong></span><span>Office Inbox</span></button>
+   <button type="button" id="owner-phone-contacts"><span class="phone-icon phone-contacts"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="21" height="22" rx="3"/><path d="M4 10h5m-5 6h5m-5 6h5m4 0c0-5 10-5 10 0"/><circle cx="18" cy="12" r="3"/></svg></span><span>Contacts</span></button>
+   <button type="button" id="owner-phone-notepad"><span class="phone-icon phone-notepad"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="5" width="16" height="22" rx="3"/><path d="M12 11h8m-8 5h8m-8 5h5"/></svg></span><span>Notepad</span></button>
+   <button type="button" id="owner-phone-ideas"><span class="phone-icon phone-ideas"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24h8m-6 4h4m-6-7c0-4-4-4-4-9a8 8 0 1 1 16 0c0 5-4 5-4 9z"/></svg></span><span>Ideas</span></button>
+   <button type="button" id="owner-phone-support"><span class="phone-icon phone-support"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22v5a3 3 0 1 0 0 6v4H5v-4a3 3 0 1 0 0-6zM19 9v3m0 4v2m0 4v2"/></svg></span><span>Support Tickets</span></button>
+   <button type="button" data-phone-ops="calendar"><span class="phone-icon phone-calendar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="19" rx="3"/><path d="M5 14h22M11 5v6m10-6v6m-10 8h3m4 0h3m-10 4h3"/></svg></span><span>Calendar</span></button>
+   <button type="button" data-phone-ops="tasks"><span class="phone-icon phone-tasks"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m6 10 2 2 4-5m3 3h11M6 18l2 2 4-5m3 3h11M6 26l2 2 4-5m3 3h11"/></svg></span><span>Tasks</span></button>
+   <button type="button" data-phone-ops="metrics"><span class="phone-icon phone-metrics"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5v22h23M11 22v-5m6 5v-9m6 9V8"/></svg></span><span>Metrics</span></button>
+   <button type="button" data-phone-ops="review"><span class="phone-icon phone-review"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h11l5 5v17H8zM19 5v5h5m-12 9 3 3 6-7"/></svg></span><span>Review Queue</span></button>
+   <button type="button" id="owner-phone-wallpaper"><span class="phone-icon phone-wallpaper"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="3"/><circle cx="12" cy="12" r="2"/><path d="m6 23 7-7 5 4 4-6 4 6"/></svg></span><span>Wallpaper</span></button>
+   <button type="button" id="owner-phone-screenshot"><span class="phone-icon phone-screenshot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8h4l2-3h5l2 3h4a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><circle cx="16" cy="17" r="5"/></svg></span><span>Screenshot</span></button>
+   <button type="button" id="owner-phone-settings"><span class="phone-icon phone-settings-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h20"/><circle cx="11" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="13" cy="24" r="3"/></svg></span><span>Settings</span></button>
+   <button type="button" id="owner-phone-music" data-phone-app-key="installed:techlab-music" data-widget-summary="Local player · Pandora shortcuts"><span class="phone-icon phone-music-icon" aria-hidden="true">♫</span><span>Music</span></button>
+   <button type="button" id="owner-phone-calculator"><span class="phone-icon phone-calculator-icon" aria-hidden="true">±</span><span>Calculator</span></button>
+   <button type="button" id="owner-phone-files"><span class="phone-icon phone-files-icon" aria-hidden="true">▤</span><span>Files</span></button>
+   <button type="button" id="owner-phone-dialer"><span class="phone-icon phone-dialer-icon" aria-hidden="true">☎</span><span>Phone</span></button>
+   <button type="button" id="owner-phone-clock-app"><span class="phone-icon phone-clock-icon" aria-hidden="true">◷</span><span>Clock</span></button>
+   <button type="button" id="owner-phone-browser"><span class="phone-icon phone-browser-icon" aria-hidden="true">◎</span><span>Browser</span></button>
+   <button type="button" id="owner-phone-installer"><span class="phone-icon phone-installer" aria-hidden="true">＋</span><span>Install App</span></button>
+  </nav>
+  <nav id="owner-phone-installed-icons" class="phone-apps phone-app-source" aria-label="Installed phone apps" hidden></nav>
+  </div>
+  <div class="phone-drawer-pages"><button type="button" id="owner-phone-drawer-prev" aria-label="Previous app page">←</button><output id="owner-phone-drawer-page" aria-live="polite"></output><button type="button" id="owner-phone-drawer-next" aria-label="Next app page">→</button></div>
+  <div class="phone-drawer-actions" id="owner-phone-drawer-actions" hidden><button type="button" data-drawer-move="-1">Move earlier</button><button type="button" data-drawer-move="1">Move later</button><button type="button" id="owner-phone-drawer-pin">Pin to Home</button></div>
+  <p id="owner-phone-drawer-status" role="status"></p>
+  </section>
+  <button type="button" id="owner-phone-all-apps" aria-label="Open app drawer" title="Open app drawer" aria-controls="owner-phone-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+ </div>
+ <div id="owner-phone-folder-shade" aria-hidden="true" hidden></div>
+  <section id="owner-phone-folder-panel" aria-labelledby="owner-phone-folder-title" role="dialog" hidden><div class="phone-folder-popup-close"><button type="button" id="owner-phone-folder-close" aria-label="Close folder" title="Close folder">×</button></div><div id="owner-phone-folder-files" class="phone-apps"></div><h3 id="owner-phone-folder-title"></h3><div id="owner-phone-folder-edit" hidden><label for="owner-phone-folder-name">Folder name</label><input id="owner-phone-folder-name" maxlength="30"><button type="button" id="owner-phone-folder-rename">Save name</button><button type="button" id="owner-phone-folder-ungroup">Ungroup folder</button></div></section>
+ <div id="owner-phone-app-nav" hidden><button type="button" id="owner-phone-settings-back" hidden>Back to Settings</button><button type="button" id="owner-phone-app-back">Back to apps</button></div>
+ <p id="owner-phone-status" role="status">Messages stay inside Tech Lab.</p>
+ <iframe id="owner-phone-screen" title="Tech Lab phone app" referrerpolicy="same-origin" hidden></iframe>
+ <div id="owner-phone-notes-mount" hidden></div>
+ <section id="owner-phone-calculator-panel" class="phone-custom-app phone-calc-panel" aria-label="Calculator" tabindex="-1" hidden>
+  <div class="phone-calc-screen"><p data-calc-line></p><output aria-label="Calculator display">0</output></div>
+  <div class="phone-calc-grid"><button type="button" data-calc-key="AC" aria-label="Clear">AC</button><button type="button" data-calc-key="±" aria-label="Change sign">±</button><button type="button" data-calc-key="⌫" aria-label="Backspace">⌫</button><button type="button" data-calc-key="÷" aria-label="Divide">÷</button><button type="button" data-calc-key="7">7</button><button type="button" data-calc-key="8">8</button><button type="button" data-calc-key="9">9</button><button type="button" data-calc-key="×" aria-label="Multiply">×</button><button type="button" data-calc-key="4">4</button><button type="button" data-calc-key="5">5</button><button type="button" data-calc-key="6">6</button><button type="button" data-calc-key="−" aria-label="Subtract">−</button><button type="button" data-calc-key="1">1</button><button type="button" data-calc-key="2">2</button><button type="button" data-calc-key="3">3</button><button type="button" data-calc-key="+" aria-label="Add">+</button><button type="button" data-calc-key="%" aria-label="Percent">%</button><button type="button" data-calc-key="0">0</button><button type="button" data-calc-key="." aria-label="Decimal point">.</button><button type="button" data-calc-key="=" aria-label="Equals">=</button></div>
+ </section>
+ <section id="owner-phone-dialer-panel" class="phone-custom-app phone-dial-panel" aria-label="Virtual dial pad" tabindex="-1" hidden>
+  <output aria-label="Dialed number">Enter a number</output>
+  <div class="phone-dial-grid"><button type="button" data-dial-key="1">1</button><button type="button" data-dial-key="2">2</button><button type="button" data-dial-key="3">3</button><button type="button" data-dial-key="4">4</button><button type="button" data-dial-key="5">5</button><button type="button" data-dial-key="6">6</button><button type="button" data-dial-key="7">7</button><button type="button" data-dial-key="8">8</button><button type="button" data-dial-key="9">9</button><button type="button" data-dial-key="*">*</button><button type="button" data-dial-key="0">0</button><button type="button" data-dial-key="#">#</button></div>
+  <div class="phone-dial-actions"><button type="button" data-dial-key="clear">Clear</button><button type="button" data-dial-key="call">Call</button><button type="button" data-dial-key="delete" aria-label="Delete digit">⌫</button></div>
+  <p data-dial-status role="status">Practice dial pad only. Calls are not connected.</p>
+ </section>
+ <section id="owner-phone-clock-panel" class="phone-custom-app phone-clock-panel" aria-label="Clock" tabindex="-1" hidden>
+  <div class="phone-clock-display"><strong data-clock-time></strong><span data-clock-date></span><small data-clock-zone></small></div>
+ </section>
+ <section id="owner-phone-browser-panel" class="phone-custom-app phone-browser-panel" aria-label="Web browser" tabindex="-1" hidden></section>
+ <section id="owner-phone-files-panel" class="phone-custom-app phone-files-panel" aria-label="File manager" tabindex="-1" hidden></section>
+ <section id="owner-phone-settings-panel" class="phone-custom-app phone-settings-panel" aria-label="Phone settings" hidden>
+  <div data-settings-index>
+   <h3 tabindex="-1">Phone settings</h3>
+   <div class="phone-settings-list">
+    <button type="button" data-settings-show="network">Network and internet</button>
+    <button type="button" data-settings-app="installer">Apps</button>
+    <button type="button" data-settings-show="sound">Notifications and sound</button>
+    <button type="button" data-settings-show="storage">Storage</button>
+    <button type="button" data-settings-show="display">Display</button>
+    <button type="button" data-settings-app="wallpaper">Wallpaper and style</button>
+    <button type="button" data-settings-show="location">Location</button>
+    <button type="button" data-settings-show="privacy">Security and privacy</button>
+    <button type="button" data-settings-show="account">Passwords and accounts</button>
+    <button type="button" data-settings-show="system">System</button>
+    <button type="button" data-settings-show="about">About phone</button>
+   </div>
+  </div>
+  <div data-settings-page="network" hidden><h3 tabindex="-1">Network and internet</h3><p data-settings="connection" role="status"></p><p>This phone reports the browser connection. It does not control Wi-Fi or mobile data.</p></div>
+  <div data-settings-page="sound" hidden><h3 tabindex="-1">Notifications and sound</h3><label class="phone-settings-check"><input data-settings="chime" type="checkbox"> Play the Office Inbox chime</label><label class="phone-settings-check"><input data-settings="app-dots" type="checkbox"> Show red notification dots</label><p data-settings="alerts" role="status"></p><button type="button" data-settings-app="inbox">Open Office Inbox</button><p>Reading a notice in Office Inbox clears its unread status. Imported apps do not send alerts.</p></div>
+  <div data-settings-page="storage" hidden><h3 tabindex="-1">Storage</h3><p data-settings="app-count" role="status"></p><p data-settings="system-count"></p><p data-settings="local-size"></p><p>Approximate local phone data. Does not include Tech Lab server records, browser cache, or audio files you play.</p><button type="button" data-settings-app="installer">Manage installed apps</button></div>
+  <div data-settings-page="display" hidden><h3 tabindex="-1">Display</h3><label for="owner-phone-settings-brightness">Screen brightness <output data-settings="brightness-value" for="owner-phone-settings-brightness"></output></label><input id="owner-phone-settings-brightness" data-settings="brightness" type="range" min="45" max="100" step="1"><p data-settings="save-note" role="status"></p></div>
+  <div data-settings-page="location" hidden><h3 tabindex="-1">Tech Lab Map</h3><label class="phone-settings-check"><input type="checkbox" data-settings="show-room"> Show my current room</label><p data-settings="room" role="status"></p><ul class="phone-settings-map" data-settings="map" aria-label="Tech Lab room map"></ul><p>Schematic map, not to scale. Uses your room in Tech Lab, not GPS.</p></div>
+  <div data-settings-page="privacy" hidden><h3 tabindex="-1">Security and privacy</h3>
+   <p>The optional PIN protects this phone view on this browser. It does not lock the Tech Lab desktop or protect against someone who controls the browser.</p>
+   <p id="owner-phone-pin-state" role="status"></p>
+   <button type="button" id="owner-phone-lock-now" aria-describedby="owner-phone-pin-state owner-phone-pin-feedback" aria-disabled="true">Lock now</button>
+   <p id="owner-phone-pin-feedback" role="status"></p>
+   <form id="owner-phone-pin-form"><label for="owner-phone-current-pin" id="owner-phone-current-pin-label">Current PIN</label><input id="owner-phone-current-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="10"><label for="owner-phone-new-pin">New PIN (6–10 digits)</label><input id="owner-phone-new-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="10"><label for="owner-phone-confirm-pin">Confirm new PIN</label><input id="owner-phone-confirm-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="10"><button type="submit">Save PIN</button></form>
+   <div class="phone-privacy-actions"><button type="button" id="owner-phone-remove-pin" disabled>Remove PIN</button></div>
+  </div>
+  <div data-settings-page="account" hidden><h3 tabindex="-1">Passwords and accounts</h3><p data-settings="account"></p><p>Pandora sign-in happens in its own tab. Imported apps cannot see your Tech Lab account or credentials.</p></div>
+  <div data-settings-page="system" hidden><h3 tabindex="-1">System</h3><p>Keep app drawer order, Home shortcuts, and display preferences in this browser.</p><p>Back steps out of a settings page. Minimize keeps the page open. Home returns to your launcher.</p><button type="button" data-settings-app="installer">Manage installed apps</button></div>
+  <div data-settings-page="about" hidden><h3 tabindex="-1">About phone</h3><p data-settings="about"></p><p>Battery is simulated. No native Android, device GPS, Bluetooth pairing, or SIM.</p></div>
+ </section>
+ <section id="owner-phone-wallpaper-panel" class="phone-custom-app" hidden aria-label="Home screen wallpaper">
+  <p>Choose a picture for this phone's home screen. It stays in this browser.</p>
+  <img id="owner-phone-wallpaper-preview" alt="Wallpaper preview" hidden>
+  <label for="owner-phone-wallpaper-file">Upload a wallpaper</label><input id="owner-phone-wallpaper-file" type="file" accept="image/jpeg,image/png,image/webp">
+  <button id="owner-phone-wallpaper-use" type="button" disabled>Use this wallpaper</button>
+  <button id="owner-phone-wallpaper-reset" type="button">Restore default</button>
+ </section>
+ <section id="owner-phone-screenshot-panel" class="phone-custom-app" hidden aria-label="Take a Tech Lab screenshot">
+  <div class="phone-viewfinder">
+   <span class="phone-viewfinder-label" id="owner-phone-viewfinder-label">SCENE PREVIEW</span>
+   <img id="owner-phone-screenshot-preview" alt="Tech Lab scene in the viewfinder" hidden>
+   <i aria-hidden="true"></i>
+  </div>
+  <div class="phone-camera-actions"><button id="owner-phone-shutter" type="button"><span aria-hidden="true"></span>Take screenshot</button>
+  <a id="owner-phone-screenshot-download" class="reader-link" download="tech-lab-screenshot.png" hidden>Download PNG</a></div>
+  <p class="phone-camera-note">Only the 3D scene is included. Nothing is uploaded.</p>
+ </section>
+ <section id="owner-phone-installer-panel" class="phone-custom-app" aria-label="Install a phone app" hidden>
+  <p>Choose a Tech Lab app ZIP to preview before installing. These apps stay in this browser, run offline, and have no access to admin data. Android APKs and app scripts aren’t supported.</p>
+  <label for="owner-phone-app-file">Choose app ZIP</label>
+  <input id="owner-phone-app-file" type="file" accept=".zip,application/zip">
+  <div class="phone-package-actions"><button type="button" id="owner-phone-preview-starter">Try a sample ZIP</button>
+
+  <a href="data:application/zip;base64,UEsDBBQAAAAIANcOlV27WhkrpAAAABsBAAAIAAAAYXBwLmpzb25tj0sKwjAQQK8SZm0KCiK4FfUILtRFTKftYNKEJvVD6d3Nx0IFl/PmvYEZoDKdFh62DDzKhitx47YxLXJhLSwYPLBzZNogLMNEZTQrQlXyuqcSo9IKjREfImbHCZNMGVz61VpuIrGiRhfQeQBPXqXohEoanYKKMnpmVDReKxgXbGbvGpR3Rc7PfTnBf8X+JbRVP/cxo699DRvn33mVfiqkczB+AFBLAwQUAAAACADXDpVdkls6i68AAADlAAAADAAAAHdlbGNvbWUuaHRtbCVPzWrDMBh7FdHzSNjdM3Rt1hXSW/cA34wym7i28efA+vZzu5MQEvoxNwnJmgIXRfVttwa3su7sdTp8Yt6/Y8THeZqPOH2dj5MZizX+1V5kJXIinJf0wwEXim6VaJ6o1C22wYzdaIrdo4V0R16WGNJDXViZHCGlYMkV97xVXOk8ZvlG8T13wMHnrOxAt8ag7elsvpLQxqIv6Hz6lVuJvTVDuyDQ8M+pj/6+dXze+wNQSwMEFAAAAAgA1w6VXV1L5rW9AAAAJwEAAA4AAABjaGVja2xpc3QuaHRtbEWQO24FIQwAr+ITBKVHREqqNGlf7SzehxXAK+wN2tsHyK+yhEeaMb4g1+DTY3imXRrBJScYqXk33rzk4DOHNywElgikzsn1vrjOOcOWsN7pwbvBTfbW2Aii9Ao9oUGXM0fY5KwGqIBwoOo//iLlwOF9F0vwSU1Zqi6XTmnH64d1syWSIWcNXs9SsF3hlq4V9V3x5N3vwh/h1aDgBymwAaEyNTAZx43oVbbhqRSXK/K+U6O6zUOOIfsTufVBX1BLAwQUAAAACADXDpVdha7FTacAAADVAAAADAAAAGV4YW1wbGUuaHRtbEWPQQ6CMBBFrzLhABD3tQkRVooS0QNM2qFtgNK0NUQv5t6TWbtxMZnkzfw/f9iCxnLmQMwYwr6YjJjIF3you/7UwucN58sNurYe7te2YZXjTO94Q2GC1Su05kUeRhNZlTBz/KDRKoKoU3l8wmZk1CUciVyG0uOWFGhlukjo0Yq0iV5RzPOAC5XQpyxgxr9NmI2khGxWro+YjKP+dYFRaGNVmbNV+Z0vUEsDBBQAAAAIANcOlV0r91vAgwAAAKMAAAAJAAAAZ3VpZGUuY3NzLY1bCsMgEACvEsh3JGljKnoa667pEo1htVAq3r3P32GGERu5DbkGLAV5yId1tK9aTGeMxqWQWPdqxsWNxqe9DJmeqMVFYWy3qf4F7/0MSwtUo+WVdi2kZIzd2ACLpZDrNTEg6+l4dDkFgq6XJ3VS0hwW4DtcPoX5eQNboHvWYn6z9gJQSwECFAMUAAAACADXDpVdu1oZK6QAAAAbAQAACAAAAAAAAAAAAAAAgAEAAAAAYXBwLmpzb25QSwECFAMUAAAACADXDpVdkls6i68AAADlAAAADAAAAAAAAAAAAAAAgAHKAAAAd2VsY29tZS5odG1sUEsBAhQDFAAAAAgA1w6VXV1L5rW9AAAAJwEAAA4AAAAAAAAAAAAAAIABowEAAGNoZWNrbGlzdC5odG1sUEsBAhQDFAAAAAgA1w6VXYWuxU2nAAAA1QAAAAwAAAAAAAAAAAAAAIABjAIAAGV4YW1wbGUuaHRtbFBLAQIUAxQAAAAIANcOlV0r91vAgwAAAKMAAAAJAAAAAAAAAAAAAACAAV0DAABndWlkZS5jc3NQSwUGAAAAAAUABQAdAQAABwQAAAAA" download="tech-lab-phone-starter.zip" class="reader-link">Download sample ZIP</a></div>
+  <section id="owner-phone-app-preview" hidden><h3 id="owner-phone-app-preview-title"></h3><p id="owner-phone-app-preview-details"></p>
+  <button type="button" id="owner-phone-app-confirm" disabled>Install app</button></section>
+  <h3>User-installed apps</h3><p>Built-in apps like Music are listed in the app drawer, not here.</p><ul id="owner-phone-app-list"></ul>
+ </section>
+ <section id="owner-phone-package-runner" aria-label="Installed phone app" hidden>
+  <nav id="owner-phone-package-pages" aria-label="App pages"></nav>
+  <section id="owner-phone-music-panel" class="phone-music-panel" aria-label="Music player and Pandora shortcuts" hidden></section>
+  <iframe id="owner-phone-package-frame" title="Offline phone app" sandbox="" referrerpolicy="no-referrer"></iframe>
+ </section>
+ <footer class="phone-bottom">
+  <nav class="phone-system-nav" aria-label="Phone navigation"><button type="button" id="owner-phone-system-back">Back</button><button type="button" id="owner-phone-system-minimize">Minimize</button><button type="button" id="owner-phone-system-close">Close</button></nav>
+  <button type="button" id="owner-phone-go-home">Home</button></footer>
+</dialog>
+<dialog id="admin-desk-dialog"><h3 id="demo-desk-title"></h3><label for="demo-desk-input">Local note</label><textarea rows="6" id="demo-desk-input"></textarea><div><button id="demo-desk-save">Save</button><button id="demo-desk-close">Back to apps</button></div><p id="demo-desk-status" role="status"></p></dialog></main><script>window.addEventListener("load", () => { const phone = document.getElementById("owner-phone"); if (phone && !phone.open) document.getElementById("open-owner-phone")?.click(); }, { once: true });</script></body></html>
