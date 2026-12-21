@@ -8,8 +8,8 @@ const stationData={
  ['What kinds of things do you build?','The portfolio spans local Linux assistants, interactive web environments, and games. Valerie is a desktop assistant; Virtual Phone is a small browser interface; Lab Tanks combines a campaign, map tools, and local play.'],
  ['How do you take an idea to a working build?','Start with a concrete job the user needs to finish, build a small working version, and test it through the same screen visitors will use. Virtual Phone went from a Tech Lab prototype to a standalone browser package and then a public demo.'],
  ['Can I see your experience or contact you?','The regular résumé includes the experience timeline, Linux and web skills, and contact details. Use Read résumé at the top, or open the copy below.']]},
- studio:{name:'App Studio',x:-6.15,z:-4.75,color:0x90f3dc,intro:'Two projects that put a practical interface in front of local tools.',qs:[
- ['What did you build?','Virtual Phone packages a phone-style launcher, widgets, and built-in tools as a standalone web app. Valerie is a separate Linux assistant with a desktop interface and voice features.'],
+ studio:{name:'App Studio',x:-6.15,z:-4.75,color:0x90f3dc,intro:'Local apps and reusable workflows for AI assistants.',qs:[
+ ['What did you build?','Virtual Phone packages a phone-style launcher, widgets, and built-in tools as a standalone web app. Valerie is a separate Linux assistant with a desktop interface and voice features. AI Skills takes a different approach: reusable workflows for multiple assistants.'],
  ['Why keep the phone lightweight?','The standalone phone doesn’t need Android emulation or a Tech Lab account. It uses browser storage for local settings so the working demo can stay small and run independently.'],
  ['What can I try?','Open the Virtual Phone demo to use its launcher or Calculator. Valerie’s site and repository show the separate Linux project. The phone-to-AI calling bridge is not part of this demo.']]},
  arcade:{name:'Game Bench',x:6.15,z:-4.75,color:0x91baff,intro:'Playable software with multiple ways in: solo campaigns, custom maps, and local play.',qs:[
