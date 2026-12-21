@@ -1,0 +1,55 @@
+'use strict';
+const projects = [
+ {id:'phone',station:'studio',name:'Virtual Phone 1.0',summary:'A lightweight browser phone with a customizable launcher, widgets, and built-in tools. The public demo runs with fictional data and no sign-in.',tech:'HTML · CSS · JavaScript · browser storage',links:[['Play the demo','https://htmlgifted-cyber.github.io/virtual-phone/'],['Demo code','https://github.com/HtmlGifted-cyber/HtmlGifted-cyber.github.io/tree/main/virtual-phone']]},
+ {id:'valerie',station:'studio',name:'Valerie Assistant',summary:'A local Linux assistant with voice and hands-free talk, separate workspaces, and a desktop interface.',tech:'Python · Tkinter · Ollama · voice',links:[['Visit Valerie','https://valerie-assistant.github.io/'],['GitHub repository','https://github.com/valerie-assistant/valerie-assistant']]},
+ {id:'tanks',station:'arcade',name:'Lab Tanks',summary:'A tank battle game with campaigns, map making, and local Wi-Fi play. The project site and download are separate.',tech:'Godot · GDScript · LAN multiplayer',links:[['Visit Lab Tanks','https://lab-tanks.github.io/'],['Play on itch.io','https://htmlgifted-cyber.itch.io/labtanks'],['GitHub project site','https://github.com/lab-tanks/lab-tanks.github.io']]},
+ {id:'configs',station:'tools',name:'configs',summary:'Bash configs and a command-line toolbox for Ubuntu, including networking, Git sync, and dependency checks.',tech:'Bash · Linux · nmap',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/configs']]},
+ {id:'gitscripts',station:'tools',name:'gitscripts',summary:'Shell scripts for pushing, merging, SSH, and syncing local work.',tech:'Shell · Bash · Git',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/gitscripts']]},
+ {id:'resume',station:'tools',name:'Résumé Website',summary:'The original framework-free, responsive résumé, including its print layout and GitHub project links.',tech:'HTML · CSS · JavaScript · accessibility',links:[['Read the copied résumé','resume/'],['Original GitHub repository','https://github.com/HtmlGifted-cyber/HtmlGifted-cyber.github.io']]},
+ {id:'root',station:'archive',name:'Root & Ritual',summary:'An interactive fictional worldbuilding archive with character dossiers, a searchable directory, and artwork.',tech:'HTML · CSS · JavaScript · CSV',links:[['Explore Root & Ritual','https://root-and-ritual.github.io/'],['GitHub project site','https://github.com/Root-and-Ritual/root-and-ritual.github.io']]},
+ {id:'nomad',station:'archive',name:'Nomad Coin',summary:'A continuing software project documented on its own public project site.',tech:'C++ · Bitcoin Core · Python',links:[['Visit the Nomad Coin site','https://htmlgifted-cyber.github.io/nomadcoin/'],['GitHub repository','https://github.com/HtmlGifted-cyber/nomadcoin']]},
+ {id:'mobile-template',station:'tools',name:'Mobile Site Template',summary:'A starting point for a small, responsive website.',tech:'HTML · CSS · responsive layout',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/mobile-site-template']]},
+ {id:'hamburger',station:'tools',name:'Mobile Menu Hamburger',summary:'A compact mobile menu used on an earlier version of the résumé.',tech:'CSS · jQuery · mobile navigation',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/mobile-menu-hamburger-github-resume']]}
+];
+const publicRepos=new Set(["valerie-assistant/valerie-assistant","lab-tanks/lab-tanks.github.io","htmlgifted-cyber/configs","htmlgifted-cyber/gitscripts","htmlgifted-cyber/htmlgifted-cyber.github.io","root-and-ritual/root-and-ritual.github.io","htmlgifted-cyber/nomadcoin","htmlgifted-cyber/mobile-site-template","htmlgifted-cyber/mobile-menu-hamburger-github-resume"]);
+const organizations=Object.freeze({valerie:'valerie-assistant',tanks:'lab-tanks',root:'Root-and-Ritual'});
+export function card(project) {
+  const output=document.createElement('article');
+  output.className='card';
+  const title=document.createElement('h3'); title.textContent=project.name;
+  const summary=document.createElement('p'); summary.textContent=project.summary;
+  const tools=document.createElement('p'); tools.className='tools'; tools.textContent=project.tech;
+  const links=document.createElement('div'); links.className='links';
+  for(const [label,url] of project.links) {
+    const link=document.createElement('a'); link.href=url;
+    const match=/^https:\/\/github\.com\/([^/]+\/[^/]+)\/?$/.exec(url);
+    const canStar=match&&publicRepos.has(match[1].toLowerCase());
+    const action=canStar ? (label==='GitHub project site'?'View or star site repo':'View or star on GitHub') : label;
+    link.textContent=action;
+    link.setAttribute('aria-label',action+' — '+project.name);
+    if(canStar){link.target='_blank';link.rel='noopener';link.title='Open this repository and choose Star on GitHub';}
+    links.append(link);
+  }
+  const org=organizations[project.id];
+  if(org){
+    const link=document.createElement('a');
+    link.href='https://github.com/'+org;
+    link.target='_blank';
+    link.rel='noopener';
+    link.textContent='Follow organization';
+    link.setAttribute('aria-label','Follow '+project.name+' organization on GitHub');
+    link.title='Open the GitHub organization and choose Follow';
+    links.append(link);
+  }
+  output.append(title,summary,tools,links);
+  return output;
+}
+export function renderIndex() {
+  const terms=get('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const found=projects.filter(p=>terms.every(term=>[p.name,p.summary,p.tech,({studio:"App Studio",arcade:"Game Bench",tools:"Linux Desk",archive:"Archive"})[p.station]].join(' ').toLowerCase().includes(term)));
+  get('results').replaceChildren(...found.map(card));
+  get('result-count').textContent=found.length===0?'No projects match. Try a different search.':found.length+' '+(found.length===1?'project':'projects');
+}
+
+export { projects };
+const get=(id)=>document.getElementById(id);
