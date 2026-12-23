@@ -2,7 +2,7 @@
   "name":"jeremy-henry-virtual-interview",
   "private":true,
   "type":"module",
-  "scripts":{"build":"esbuild interview.js --bundle --minify --outfile=../interview-profile-az.js"},
+  "scripts":{"build":"esbuild interview.js --bundle --minify --outfile=../interview-featured-projects.js"},
   "dependencies":{"three":"0.180.0"},
   "devDependencies":{"esbuild":"0.25.12"}
 }

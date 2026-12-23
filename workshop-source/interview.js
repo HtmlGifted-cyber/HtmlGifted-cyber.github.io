@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import {projects,card,groupedCards,projectSearchText,alphabetical} from './portfolio.js';
+import {projects,card,groupedCards,featuredCards,projectSearchText,alphabetical} from './portfolio.js';
 import {createProfileFlow} from './profile-ui.js';
 const el=id=>document.getElementById(id);
 const stationData={
@@ -38,16 +38,16 @@ function question(i) {
 }
 function renderCatalog() {
  const s=stationData[current];if(!s)return;
- const choices=allProjects?projects:current==='interview'?projects.filter(p=>['phone','resume'].includes(p.id)):projects.filter(p=>p.station===current);
+ const choices=allProjects?projects:current==='interview'?projects.filter(p=>['orbital','valerie'].includes(p.id)):projects.filter(p=>p.station===current);
  const input=el('query'), terms=(allProjects?input.value:'').toLowerCase().trim().split(/\s+/).filter(Boolean);
  const found=choices.filter(p=>terms.every(term=>projectSearchText(p,stationData[p.station]?.name).includes(term)));
- el('catalog-title').textContent=allProjects?'All projects':current==='interview'?'Start with these projects':'At this station';
+ el('catalog-title').textContent=allProjects?'All projects':current==='interview'?'Featured projects':'At this station';
  el('all-projects').hidden=current!=='interview';
  el('all-projects').textContent=allProjects?'Back to this desk':'Browse all projects';
  el('all-projects').setAttribute('aria-expanded',String(allProjects));
  el('filter-wrap').hidden=!allProjects;
  el('result-count').textContent=found.length===0?'No projects match.':found.length+' '+(found.length===1?'project':'projects');
- el('evidence').replaceChildren(...(allProjects?groupedCards(found):alphabetical(found).map(card)));
+ el('evidence').replaceChildren(...(allProjects?groupedCards(found):current==='interview'?featuredCards(found):alphabetical(found).map(card)));
 }
 function deskMode(mode){
  const profile=mode==='profile', catalog=mode==='projects', questions=mode==='interview';

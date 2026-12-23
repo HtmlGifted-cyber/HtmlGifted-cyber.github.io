@@ -52,6 +52,15 @@ export function projectSearchText(project,stationName='') {
   const org=organizations[project.id];
   return [project.name,project.summary,project.tech,stationName,org||'',org?'GitHub organization organizations':'GitHub repository repositories personal repos'].join(' ').toLowerCase();
 }
+export function featuredCards(items) {
+  return [['orbital','Featured organization'],['valerie','Featured repository']].flatMap(([id,label])=>{
+    const project=items.find(p=>p.id===id);
+    if(!project)return [];
+    const section=document.createElement('section');section.className='featured-project';section.setAttribute('aria-label',label);
+    const heading=document.createElement('h4');heading.className='project-group-heading';heading.textContent=label;
+    section.append(heading,card(project));return [section];
+  });
+}
 export function groupedCards(items) {
   const groups=[['Organizations',items.filter(p=>organizations[p.id])],['Repositories',items.filter(p=>!organizations[p.id])]];
   return groups.flatMap(([label,members])=>{
