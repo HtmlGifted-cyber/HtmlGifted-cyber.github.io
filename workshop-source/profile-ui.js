@@ -1,5 +1,5 @@
 import profile from './resume-profile.js';
-import { projects,card } from './portfolio.js';
+import { projects,groupedCards } from './portfolio.js';
 const chapters=[
  ['overview','Overview'],['about','About'],['projects','Projects'],['skills','Skills'],['experience','Experience'],['education','Education'],['ministry','Ministry'],['connect','Let’s connect']
 ];
@@ -37,7 +37,7 @@ export function createProfileFlow(onFinish){
    page.append(h);
    if(id==='about')page.append(box(...profile.about.map(p=>make('p',p)),row(B('Ask me about my ministry',()=>go('ministry',true)),B('How do I connect?',()=>go('connect',true)))));
    if(id==='projects'){
-    const t=make('div',null,'profile-projects');t.append(...projects.map(card));page.append(make('p','Open a demo or explore the public code. The workshop stations tell the story behind each project.'),t);
+    const t=make('div',null,'profile-projects');t.append(...groupedCards(projects));page.append(make('p','Open a demo or explore the public code. The workshop stations tell the story behind each project.'),t);
    }
    if(id==='skills'){
     page.append(make('p','Open a category to see the tools and systems behind my projects.'));

@@ -8,13 +8,14 @@ const projects = [
  {id:'gitscripts',station:'tools',name:'gitscripts',summary:'Shell scripts for pushing, merging, SSH, and syncing local work.',tech:'Shell · Bash · Git',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/gitscripts']]},
  {id:'resume',station:'tools',name:'Résumé Website',summary:'The original framework-free, responsive résumé, including its print layout and GitHub project links.',tech:'HTML · CSS · JavaScript · accessibility',links:[['Read the copied résumé','resume/'],['Original GitHub repository','https://github.com/HtmlGifted-cyber/HtmlGifted-cyber.github.io']]},
  {id:'root',station:'archive',name:'Root & Ritual',summary:'An interactive fictional worldbuilding archive with character dossiers, a searchable directory, and artwork.',tech:'HTML · CSS · JavaScript · CSV',links:[['Explore Root & Ritual','https://root-and-ritual.github.io/'],['GitHub project site','https://github.com/Root-and-Ritual/root-and-ritual.github.io']]},
+ {id:'orbital',station:'archive',name:'2746 Orbital Observatory',summary:'An interactive 3D observatory and research exhibit for exploring Earth-system observations and clearly labeled hypothetical scenarios.',tech:'HTML · JavaScript · 3D interactive exhibits',links:[['Visit the Observatory','https://2746-orbital-observatory.github.io/'],['Explore the 3D world','https://2746-orbital-observatory.github.io/world.html'],['GitHub project site','https://github.com/2746-Orbital-Observatory/2746-Orbital-Observatory.github.io']]},
  {id:'nomad',station:'archive',name:'Nomad Coin',summary:'A continuing software project documented on its own public project site.',tech:'C++ · Bitcoin Core · Python',links:[['Visit the Nomad Coin site','https://htmlgifted-cyber.github.io/nomadcoin/'],['GitHub repository','https://github.com/HtmlGifted-cyber/nomadcoin']]},
  {id:'wordpress-plugins',station:'tools',name:'WordPress Plugins',summary:'Free WordPress plugins by Jeremy A. Henry. The Office Mail Connector brings department mailboxes into the WordPress dashboard so a team can read and reply in one place.',tech:'WordPress · PHP · IMAP · SMTP',links:[['Visit WordPress Plugins','https://htmlgifted-cyber.github.io/wordpress-plugins/'],['GitHub repository','https://github.com/HtmlGifted-cyber/wordpress-plugins']]},
  {id:'mobile-template',station:'tools',name:'Mobile Site Template',summary:'A starting point for a small, responsive website.',tech:'HTML · CSS · responsive layout',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/mobile-site-template']]},
  {id:'hamburger',station:'tools',name:'Mobile Menu Hamburger',summary:'A compact mobile menu used on an earlier version of the résumé.',tech:'CSS · jQuery · mobile navigation',links:[['GitHub repository','https://github.com/HtmlGifted-cyber/mobile-menu-hamburger-github-resume']]}
 ];
-const publicRepos=new Set(["htmlgifted-cyber/ai-skills","htmlgifted-cyber/wordpress-plugins","valerie-assistant/valerie-assistant","lab-tanks/lab-tanks.github.io","htmlgifted-cyber/configs","htmlgifted-cyber/gitscripts","htmlgifted-cyber/htmlgifted-cyber.github.io","root-and-ritual/root-and-ritual.github.io","htmlgifted-cyber/nomadcoin","htmlgifted-cyber/mobile-site-template","htmlgifted-cyber/mobile-menu-hamburger-github-resume"]);
-const organizations=Object.freeze({valerie:'valerie-assistant',tanks:'lab-tanks',root:'Root-and-Ritual'});
+const publicRepos=new Set(["htmlgifted-cyber/ai-skills","htmlgifted-cyber/wordpress-plugins","valerie-assistant/valerie-assistant","lab-tanks/lab-tanks.github.io","htmlgifted-cyber/configs","htmlgifted-cyber/gitscripts","htmlgifted-cyber/htmlgifted-cyber.github.io","root-and-ritual/root-and-ritual.github.io","2746-orbital-observatory/2746-orbital-observatory.github.io","htmlgifted-cyber/nomadcoin","htmlgifted-cyber/mobile-site-template","htmlgifted-cyber/mobile-menu-hamburger-github-resume"]);
+const organizations=Object.freeze({valerie:'valerie-assistant',tanks:'lab-tanks',root:'Root-and-Ritual',orbital:'2746-Orbital-Observatory'});
 export function card(project) {
   const output=document.createElement('article');
   output.className='card';
@@ -46,10 +47,24 @@ export function card(project) {
   output.append(title,summary,tools,links);
   return output;
 }
+export function projectSearchText(project,stationName='') {
+  const org=organizations[project.id];
+  return [project.name,project.summary,project.tech,stationName,org||'',org?'GitHub organization organizations':'GitHub repository repositories personal repos'].join(' ').toLowerCase();
+}
+export function groupedCards(items) {
+  const groups=[['Organizations',items.filter(p=>organizations[p.id])],['Repositories',items.filter(p=>!organizations[p.id])]];
+  return groups.flatMap(([label,members])=>{
+    if(!members.length)return [];
+    const group=document.createElement('section');group.className='project-group';group.setAttribute('aria-label',label);
+    const heading=document.createElement('h4');heading.className='project-group-heading';heading.textContent=label+' ('+members.length+')';
+    const grid=document.createElement('div');grid.className='project-group-grid';grid.append(...members.map(card));
+    group.append(heading,grid);return [group];
+  });
+}
 export function renderIndex() {
   const terms=get('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const found=projects.filter(p=>terms.every(term=>[p.name,p.summary,p.tech,({studio:"App Studio",arcade:"Game Bench",tools:"Linux Desk",archive:"Archive"})[p.station]].join(' ').toLowerCase().includes(term)));
-  get('results').replaceChildren(...found.map(card));
+  const found=projects.filter(p=>terms.every(term=>projectSearchText(p,({studio:"App Studio",arcade:"Game Bench",tools:"Linux Desk",archive:"Archive"})[p.station]).includes(term)));
+  get('results').replaceChildren(...groupedCards(found));
   get('result-count').textContent=found.length===0?'No projects match. Try a different search.':found.length+' '+(found.length===1?'project':'projects');
 }
 

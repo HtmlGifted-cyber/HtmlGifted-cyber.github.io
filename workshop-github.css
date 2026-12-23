@@ -46,3 +46,6 @@ main#main{width:100%;height:100%;margin:0}
 .top nav{gap:.57rem}.header-follow{color:#d2eee4;font-size:.88rem;font-weight:660;text-decoration:none;padding:.43rem .34rem;min-height:40px;display:inline-flex;gap:.22rem;align-items:center;white-space:nowrap}.header-follow:hover{text-decoration:underline}.desk-print{display:flex;flex-wrap:wrap;gap:.34rem 1rem}.desk-print a,#star-site{display:inline-flex;align-items:center;gap:.25rem;min-height:38px}.desk-print span{color:var(--amber);font-size:1.1rem}
 @media(max-width:530px){.header-follow span{display:none}.top nav{gap:.25rem}.header-follow{font-size:.82rem;padding-inline:.25rem}}
 @media(max-width:350px){.top .brand{font-size:.82rem;gap:.3rem}.top .brand span{width:1.7rem;height:1.7rem}.header-interview{font-size:.79rem;padding-inline:.5rem}}
+
+/* Organization-led project catalog: full-width headings, responsive cards. */
+.project-group{grid-column:1/-1;min-width:0;margin:.45rem 0 1rem}.project-group-heading{font-size:1.1rem;color:var(--amber);border-bottom:1px solid var(--line);margin:0 0 .65rem;padding:0 0 .35rem;font-weight:700}.project-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}@media(max-width:720px){.project-group-grid{grid-template-columns:1fr}}
