@@ -72,15 +72,16 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---- Live GitHub stats on project cards (no key needed; cached for an hour) ----
-  var USER = "HtmlGifted-cyber", ORGS = ["valerie-assistant"], KEY = "gh-repos-v2";
+  var USER = "HtmlGifted-cyber", ORGS = ["valerie-assistant"], KEY = "gh-repos-v3";
   function fmtDate(iso) {
     return new Date(iso).toLocaleDateString(undefined, { month: "short", year: "numeric" });
   }
   function paint(repos) {
     var byName = {};
-    repos.forEach(function (r) { byName[r.name.toLowerCase()] = r; });
+    repos.forEach(function (r) { if (r.full_name) byName[r.full_name.toLowerCase()] = r; });
     document.querySelectorAll(".card[data-repo]").forEach(function (card) {
-      var r = byName[card.getAttribute("data-repo").toLowerCase()];
+      var key = card.getAttribute("data-repo").toLowerCase();
+      var r = byName[key.includes("/") ? key : USER.toLowerCase() + "/" + key];
       if (!r) return;
       var meta = card.querySelector(".card-meta");
       meta.innerHTML = "";
