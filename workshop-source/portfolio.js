@@ -47,6 +47,7 @@ export function card(project) {
   output.append(title,summary,tools,links);
   return output;
 }
+export const alphabetical=(items,label=x=>x.name??x)=>[...items].sort((a,b)=>String(label(a)).localeCompare(String(label(b)),'en',{sensitivity:'base',numeric:true}));
 export function projectSearchText(project,stationName='') {
   const org=organizations[project.id];
   return [project.name,project.summary,project.tech,stationName,org||'',org?'GitHub organization organizations':'GitHub repository repositories personal repos'].join(' ').toLowerCase();
@@ -57,7 +58,7 @@ export function groupedCards(items) {
     if(!members.length)return [];
     const group=document.createElement('section');group.className='project-group';group.setAttribute('aria-label',label);
     const heading=document.createElement('h4');heading.className='project-group-heading';heading.textContent=label+' ('+members.length+')';
-    const grid=document.createElement('div');grid.className='project-group-grid';grid.append(...members.map(card));
+    const grid=document.createElement('div');grid.className='project-group-grid';grid.append(...alphabetical(members).map(card));
     group.append(heading,grid);return [group];
   });
 }

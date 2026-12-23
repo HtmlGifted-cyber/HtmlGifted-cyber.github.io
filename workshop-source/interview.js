@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import {projects,card,groupedCards,projectSearchText} from './portfolio.js';
+import {projects,card,groupedCards,projectSearchText,alphabetical} from './portfolio.js';
 import {createProfileFlow} from './profile-ui.js';
 const el=id=>document.getElementById(id);
 const stationData={
@@ -47,7 +47,7 @@ function renderCatalog() {
  el('all-projects').setAttribute('aria-expanded',String(allProjects));
  el('filter-wrap').hidden=!allProjects;
  el('result-count').textContent=found.length===0?'No projects match.':found.length+' '+(found.length===1?'project':'projects');
- el('evidence').replaceChildren(...(allProjects?groupedCards(found):found.map(card)));
+ el('evidence').replaceChildren(...(allProjects?groupedCards(found):alphabetical(found).map(card)));
 }
 function deskMode(mode){
  const profile=mode==='profile', catalog=mode==='projects', questions=mode==='interview';

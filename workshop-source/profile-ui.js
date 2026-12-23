@@ -1,5 +1,5 @@
 import profile from './resume-profile.js';
-import { projects,groupedCards } from './portfolio.js';
+import { projects,groupedCards,alphabetical } from './portfolio.js';
 const chapters=[
  ['overview','Overview'],['about','About'],['projects','Projects'],['skills','Skills'],['experience','Experience'],['education','Education'],['ministry','Ministry'],['connect','Let’s connect']
 ];
@@ -9,8 +9,8 @@ const A=(text,href,cls='profile-link',newTab=false)=>{const a=make('a',text,cls)
 const B=(label,fn,cls='profile-button')=>{const e=make('button',label,cls);e.type='button';e.addEventListener('click',fn);return e;};
 const box=(...children)=>{const e=make('div',null,'profile-box');e.append(...children);return e;};
 const row=(...children)=>{const e=make('div',null,'profile-links');e.append(...children);return e;};
-const chips=(items)=>{const e=make('ul',null,'profile-chips');e.append(...items.map(x=>make('li',x)));return e;};
-const bullets=(items)=>{const e=make('ul');e.append(...items.map(x=>make('li',x)));return e;};
+const chips=(items)=>{const e=make('ul',null,'profile-chips');e.append(...alphabetical(items).map(x=>make('li',x)));return e;};
+const bullets=(items)=>{const e=make('ul');e.append(...alphabetical(items).map(x=>make('li',x)));return e;};
 const img=(src,alt)=>{const e=make('img');e.src=src;e.alt=alt;e.loading='lazy';return e;};
 function expandable(name,subtitle,body){
  const d=make('details',null,'profile-details'),s=make('summary',name);
@@ -41,7 +41,7 @@ export function createProfileFlow(onFinish){
    }
    if(id==='skills'){
     page.append(make('p','Open a category to see the tools and systems behind my projects.'));
-    for(const s of profile.skills)page.append(expandable(s.name,s.items.length+' skills',[chips(s.items)]));
+    for(const s of alphabetical(profile.skills))page.append(expandable(s.name,s.items.length+' skills',[chips(s.items)]));
    }
    if(id==='experience'){
     for(const e of profile.experience)page.append(expandable(e.role,e.date,[e.url?A(e.org,e.url,'profile-link',true):make('p',e.org),bullets(e.items)]));
@@ -57,7 +57,7 @@ export function createProfileFlow(onFinish){
     page.append(make('p','My website is the best way to reach me. You can also find me at these profiles.'));
     const links=profile.contact.filter(([kind])=>['GitHub','Facebook','Instagram'].includes(kind));
     const grid=make('div',null,'profile-projects connect-grid');
-    for(const [kind,url] of [...links,['Website',profile.website]]){const tile=box(make('h4',kind),A(kind==='Website'?'Visit my site':'Open my '+kind+' profile',url,'profile-link',true));grid.append(tile);}
+    for(const [kind,url] of alphabetical([...links,['Website',profile.website]],x=>x[0])){const tile=box(make('h4',kind),A(kind==='Website'?'Visit my site':'Open my '+kind+' profile',url,'profile-link',true));grid.append(tile);}
     page.append(grid);
    }
   }
