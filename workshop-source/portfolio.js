@@ -27,7 +27,7 @@ export function card(project) {
     const link=document.createElement('a'); link.href=url;
     const match=/^https:\/\/github\.com\/([^/]+\/[^/]+)\/?$/.exec(url);
     const canStar=match&&publicRepos.has(match[1].toLowerCase());
-    const action=canStar ? (label==='GitHub project site'?'View or star site repo':'View or star on GitHub') : label;
+    const action=canStar ? (label==='GitHub project site'?'View or star site repo':label==='Source code repository'?'View or star source repository':'View or star on GitHub') : label;
     link.textContent=action;
     link.setAttribute('aria-label',action+' — '+project.name);
     if(canStar){link.target='_blank';link.rel='noopener';link.title='Open this repository and choose Star on GitHub';}
@@ -58,7 +58,11 @@ export function featuredCards(items) {
     if(!project)return [];
     const section=document.createElement('section');section.className='featured-project';section.setAttribute('aria-label',label);
     const heading=document.createElement('h4');heading.className='project-group-heading';heading.textContent=label;
-    section.append(heading,card(project));return [section];
+    const featured=id==='valerie'?{...project,name:'Valerie AI',links:[
+      ['Source code repository','https://github.com/valerie-assistant/valerie-assistant'],
+      ['View organization website','https://valerie-assistant.github.io/']
+    ]}:project;
+    section.append(heading,card(featured));return [section];
   });
 }
 export function groupedCards(items) {
