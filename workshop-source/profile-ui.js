@@ -1,7 +1,7 @@
 import profile from './resume-profile.js';
 import { projects,groupedCards,alphabetical } from './portfolio.js';
 const chapters=[
- ['overview','Overview'],['about','About'],['projects','Projects'],['skills','Skills'],['experience','Experience'],['education','Education'],['ministry','Ministry'],['connect','Let’s connect']
+ ['overview','Overview'],['about','About'],['education','Education'],['experience','Experience'],['ministry','Ministry'],['projects','Projects'],['skills','Skills'],['connect','Let’s connect']
 ];
 const ui=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
