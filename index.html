@@ -11,7 +11,7 @@ if (/^#(about|projects|project-virtual-phone|skills|experience|education|ministr
   location.replace(new URL('resume/' + location.hash,location.href).href);
 }
 </script>
-<link rel="icon" href="resume/assets/img/favicon.svg"><link rel="stylesheet" href="workshop-github.css"><script defer src="interview-featured-types.js"></script>
+<link rel="icon" href="resume/assets/img/favicon.svg"><link rel="stylesheet" href="workshop-github.css?v=webxr-1"><script defer src="resume-xr.js?v=webxr-1"></script><script defer src="interview-featured-types.js?v=webxr-1"></script>
 </head>
 <body>
 <a class="skip" href="#stations">Skip to stations</a>
@@ -22,7 +22,7 @@ if (/^#(about|projects|project-virtual-phone|skills|experience|education|ministr
  <div class="viewport" id="viewport" tabindex="0" aria-label="3D workshop" aria-describedby="instructions">
   <div id="render" aria-hidden="true"></div>
   <div class="scene-tint" aria-hidden="true"></div>
-  <div class="scene-top"><span><i></i> WORKSHOP / FLOOR 01</span><div class="view-actions"><button type="button" id="reset-view">Reset view</button><button type="button" id="fullscreen" hidden>Full screen</button></div></div>
+  <div class="scene-top"><span><i></i> WORKSHOP / FLOOR 01</span><div class="view-actions"><button type="button" id="resume-vr" disabled aria-describedby="resume-vr-status">Checking VR…</button><span id="resume-vr-status" class="sr" role="status">Checking headset support. Experimental WebXR; physical headset testing is pending.</span><button type="button" id="reset-view">Reset view</button><button type="button" id="fullscreen" hidden>Full screen</button></div></div>
   <div class="scene-center" id="projections"></div>
   <div class="reticle" aria-hidden="true"></div>
   <div id="loading" role="status">Opening the 3D workshop…</div>

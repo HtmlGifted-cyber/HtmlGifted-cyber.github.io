@@ -49,3 +49,7 @@ main#main{width:100%;height:100%;margin:0}
 
 /* Organization-led project catalog: full-width headings, responsive cards. */
 .project-group{grid-column:1/-1;min-width:0;margin:.45rem 0 1rem}.project-group-heading{font-size:1.1rem;color:var(--amber);border-bottom:1px solid var(--line);margin:0 0 .65rem;padding:0 0 .35rem;font-weight:700}.project-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}@media(max-width:720px){.project-group-grid{grid-template-columns:1fr}}
+
+/* Optional immersive mode retains all existing desktop/mobile controls. */
+#resume-vr:disabled{opacity:.65;cursor:not-allowed}#resume-vr-status.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.view-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:420px){.scene-top>span{max-width:6.5rem}.view-actions button{white-space:nowrap}}

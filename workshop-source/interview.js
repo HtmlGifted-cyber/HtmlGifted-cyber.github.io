@@ -100,7 +100,7 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
  });
  document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
 }
-let renderer,scene,camera,ray;
+let renderer,scene,camera,ray,XRWorkshop=null;
 const hit=[], pins=new Map(), vec=new T.Vector3(), eye={x:0,z:8.55,yaw:0,pitch:-.04};
 const held=new Set(), keys={w:'forward',arrowup:'forward',a:'left',arrowleft:'left',s:'back',arrowdown:'back',d:'right',arrowright:'right'};
 const home={...eye};
@@ -243,6 +243,7 @@ function updateCamera() {
 }
 function directionTarget(x,z){return Math.atan2(eye.x-x,eye.z-z);}
 function approach(id,open=true) {
+ if(XRWorkshop?.active)return;
  const s=stationData[id];if(!s)return;
  closest=id;updateHint();
  if(!ready){if(open)show(id);return;}
@@ -261,7 +262,7 @@ function updateHint(){
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===closest)));
 }
 function draw(){
- if(!ready)return;
+ if(!ready||XRWorkshop?.active)return;
  updateCamera();
  for(const [id,p] of pins){
   const s=stationData[id];vec.set(s.x,id==='archive'?2.98:2.73,s.z+.17);vec.project(camera);
@@ -283,12 +284,13 @@ function move(key,delta) {
  if(idx!==closest){closest=idx;updateHint();}
 }
 function resize(){
- if(!ready)return;
+ if(!ready||XRWorkshop?.active)return;
  const {clientWidth:w,clientHeight:h}=viewport;if(!w||!h)return;
  renderer.setPixelRatio(Math.min(.8,1260/w,850/h));renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.9?73:63;camera.updateProjectionMatrix();draw();
 }
 let last=0;
-function frame(time) {
+function frame(time,xrFrame) {
+ if(XRWorkshop?.active){XRWorkshop.update(time,xrFrame);renderer.render(scene,camera);return;}
  const dt=Math.min(.034,(time-last)/1000||0);last=time;
  if(travel&&!dialog.open) {
    travel.phase+=dt/.58;const t=Math.min(1,travel.phase),v=t*t*(3-2*t),s=travel.start;
@@ -297,7 +299,6 @@ function frame(time) {
    eye.yaw=s.yaw+turn*v;eye.pitch=s.pitch+(travel.pitch-s.pitch)*v;draw();
    if(t===1){const n=travel;travel=null;if(n.open)show(n.id);}
  }else if(held.size&&!dialog.open){for(const d of held)move(d,dt);draw();}
- requestAnimationFrame(frame);
 }
 function batchStaticGeometry() {
  scene.updateMatrixWorld(true);
@@ -331,12 +332,16 @@ function initialize(){
  const key=new T.DirectionalLight(0xffe9c9,1.78);key.position.set(-4,8,7);scene.add(key);
  scenery();addStations();batchStaticGeometry();
  ready=true;viewport.classList.add('has-3d');el('loading').hidden=true;
- new ResizeObserver(resize).observe(viewport);resize();requestAnimationFrame(frame);
- renderer.domElement.addEventListener('webglcontextlost',()=>{ready=false;updateHint();renderer.domElement.hidden=true;el('loading').hidden=false;el('loading').textContent='The room renderer stopped. Choose a station below to continue.';});
+ new ResizeObserver(resize).observe(viewport);resize();
+ XRWorkshop=globalThis.ResumeXR?.install({renderer,scene,camera,stations:Object.entries(stationData).map(([id,s])=>({id,...s})),targets:hit,legal,
+ constructors:{Group:T.Group,Vector3:T.Vector3,Raycaster:T.Raycaster,Plane:T.Plane,Mesh:T.Mesh,PlaneGeometry:T.PlaneGeometry,CylinderGeometry:T.CylinderGeometry,Material:T.MeshBasicMaterial,CanvasTexture:T.CanvasTexture,ColorSpace:T.SRGBColorSpace},
+ desktop:{begin(){travel=null;held.clear();pointer=null;if(dialog.open)dialog.close();},pose(){return{x:eye.x,z:eye.z,yaw:eye.yaw}},select(s){closest=s.id;updateHint()},end(h,yaw){travel=null;held.clear();pointer=null;if(h){eye.x=h.x;eye.z=h.z;}eye.yaw=yaw;eye.pitch=-.04;last=0;resize();updateHint()},open(s){show(s.id)}}});
+ renderer.setAnimationLoop(frame);
+ renderer.domElement.addEventListener('webglcontextlost',()=>{ready=false;XRWorkshop?.disable();el('resume-vr').disabled=true;el('resume-vr').textContent='VR unavailable';updateHint();renderer.domElement.hidden=true;el('loading').hidden=false;el('loading').textContent='The room renderer stopped. Choose a station below to continue.';});
 }
 let pointer;
 viewport.addEventListener('pointerdown',e=>{
- if(!ready||e.target.closest('button'))return;
+ if(!ready||XRWorkshop?.active||e.target.closest('button'))return;
  if(e.pointerType==='mouse'&&e.button!==0)return;
  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,drag:false};viewport.setPointerCapture(e.pointerId);viewport.focus({preventScroll:true});
 });
@@ -354,7 +359,7 @@ viewport.addEventListener('pointerup',e=>{
 });
 viewport.addEventListener('pointercancel',()=>{pointer=null;viewport.classList.remove('dragging');});
 viewport.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||dialog.open)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||dialog.open||XRWorkshop?.active)return;
  const k=e.key.toLowerCase();if(keys[k]&&ready){e.preventDefault();travel=null;held.add(keys[k]);}
  else if(k==='e'||(k==='enter'&&e.target===viewport)){e.preventDefault();approach(closest||'interview',true);}
 });
@@ -362,9 +367,9 @@ window.addEventListener('keyup',e=>{const k=keys[e.key.toLowerCase()];if(k)held.
 viewport.addEventListener('focusout',e=>{if(!viewport.contains(e.relatedTarget))held.clear();});
 window.addEventListener('blur',()=>held.clear());
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>approach(b.dataset.go,true)));
-document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{if(!ready)return;travel=null;move(b.dataset.step,.23);draw();}));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{if(!ready||XRWorkshop?.active)return;travel=null;move(b.dataset.step,.23);draw();}));
 el('use-station').addEventListener('click',()=>approach(closest||'interview',true));
 el('start-interview').addEventListener('click',()=>approach('interview',true));
 el('reset-view').addEventListener('click',()=>{travel=null;Object.assign(eye,home);closest='interview';updateHint();draw();viewport.focus({preventScroll:true});});
 updateHint();
-try{initialize();}catch(error){el('loading').textContent='3D is unavailable in this browser. Choose a station below for the same interview.';document.querySelectorAll('[data-step]').forEach(b=>b.disabled=true);console.warn('3D workshop fallback:',error);}
+try{initialize();}catch(error){el('resume-vr').disabled=true;el('resume-vr').textContent='VR unavailable';el('resume-vr-status').textContent='3D is unavailable; use the station buttons.';el('loading').textContent='3D is unavailable in this browser. Choose a station below for the same interview.';document.querySelectorAll('[data-step]').forEach(b=>b.disabled=true);console.warn('3D workshop fallback:',error);}

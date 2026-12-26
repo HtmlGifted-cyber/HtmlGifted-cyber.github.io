@@ -72,7 +72,7 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---- Live GitHub stats on project cards (no key needed; cached for an hour) ----
-  var USER = "HtmlGifted-cyber", ORGS = ["valerie-assistant"], KEY = "gh-repos-v3";
+  var USER = "HtmlGifted-cyber", ORGS = ["valerie-assistant","lab-tanks","Root-and-Ritual","2746-Orbital-Observatory","Idea-Harbor"], KEY = "gh-repos-v4";
   function fmtDate(iso) {
     return new Date(iso).toLocaleDateString(undefined, { month: "short", year: "numeric" });
   }
